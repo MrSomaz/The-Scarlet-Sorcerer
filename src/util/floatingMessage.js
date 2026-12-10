@@ -57,6 +57,12 @@ function floatingMessages(ctx, deltaTime) {
   ctx.fillText('Timer: ' + GAME.TIMER.output, GAME.WIDTH * 0.5, GAME.HEIGHT * 0.040);
   ctx.fillText('Score: ' + GAME.SCORE, GAME.WIDTH * 0.5, GAME.HEIGHT * 0.075);
   ctx.fillText('High Score: ' + GAME.HIGHSCORE, GAME.WIDTH * 0.5, GAME.HEIGHT * 0.110);
+  ctx.font = '16px Vanderick';
+  ctx.fillStyle = '#f7931a';
+  ctx.textAlign = 'right';
+  ctx.fillText('BLOCKWARDEN', GAME.WIDTH * 0.93, GAME.HEIGHT * 0.040);
+  ctx.fillStyle = 'white';
+  ctx.fillText(GAME.BTC_HEIGHT ? 'BTC block #' + GAME.BTC_HEIGHT.toLocaleString('en-US') : 'BTC block ...', GAME.WIDTH * 0.93, GAME.HEIGHT * 0.070);
 }
 
 export {

@@ -156,7 +156,7 @@ function enemiesAnimation(ctx, deltaTime) {
 
 function checkHighScore() {
   if (GAME.SCORE > GAME.HIGHSCORE) {
-    localStorage.setItem('tss-highscore', GAME.SCORE);
+    localStorage.setItem('bw-highscore', GAME.SCORE);
     GAME.HIGHSCORE = GAME.SCORE;
   }
 }
