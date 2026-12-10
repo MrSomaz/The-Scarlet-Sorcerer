@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>BLOCKWARDEN · Admin</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/logo/favicon-32x32.png" />
+  <link rel="preload" href="/assets/fonts/Vanderick.woff" as="font" type="font/woff" crossorigin />
+  <link rel="stylesheet" href="/world/style.css" />
+  <script src="/world/config.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="/"><span class="coin">&#8383;</span> BLOCKWARDEN</a>
+    <nav><a href="/">World</a></nav>
+    <button class="btn small" id="connect">Connect wallet</button>
+  </header>
+  <main>
+    <section class="stop">
+      <div class="stop-head"><span class="n">⚙</span><h2>Warden's desk</h2><p>Deploy and run the Rune sale with your own wallet. Nothing here holds keys; every action is signed in your wallet.</p></div>
+      <p class="fine" id="who">Not connected. Network: <span id="net"></span></p>
+    </section>
+
+    <section class="stop" style="padding-top:20px">
+      <div class="grid2">
+        <div class="card">
+          <h3>1 · Deploy the sale</h3>
+          <div class="calc">
+            <label>Rune name<input id="d-name" value="BLOCK•WARDEN" /></label>
+            <label>Price per unit (ETH)<input id="d-price" type="number" value="0.001" step="0.0001" min="0" /></label>
+            <label>Runes per unit<input id="d-rpu" type="number" value="10000" min="1" step="1" /></label>
+            <label>Units for sale<input id="d-max" type="number" value="1000" min="1" step="1" /></label>
+            <label>Max units per wallet<input id="d-wallet" type="number" value="20" min="1" step="1" /></label>
+            <label>Opens<input id="d-start" type="datetime-local" /></label>
+            <label>Closes<input id="d-end" type="datetime-local" /></label>
+            <label>Bitcoin address prefix <span class="dim">(tb1p testnet · bc1p mainnet)</span><input id="d-prefix" value="tb1p" /></label>
+          </div>
+          <button class="btn wide" id="deploy">Deploy contract</button>
+          <p class="fine" id="d-out"></p>
+        </div>
+
+        <div class="card">
+          <h3>2 · Run the sale</h3>
+          <label class="lbl" for="m-addr">Sale contract</label>
+          <div class="row"><input id="m-addr" placeholder="0x…" spellcheck="false" /><button class="btn small" id="load">Load</button></div>
+          <div class="stats" id="m-stats"></div>
+          <h4>Controls</h4>
+          <div class="cta" style="margin-top:8px">
+            <button class="btn small ghost" id="close">Close sale</button>
+            <button class="btn small ghost" id="cancel">Cancel (refunds)</button>
+            <button class="btn small" id="withdraw">Withdraw ETH</button>
+          </div>
+          <h4>Settle allocations</h4>
+          <p class="fine">After sending the Runes on Bitcoin, record that txid for the allocations it paid.</p>
+          <div class="calc">
+            <label>Allocation ids <span class="dim">(e.g. 0,1,2 or 0-49)</span><input id="s-ids" spellcheck="false" /></label>
+            <label>Bitcoin txid<input id="s-txid" placeholder="64 hex characters" spellcheck="false" /></label>
+          </div>
+          <button class="btn wide" id="settle">Settle</button>
+          <p class="fine" id="m-out"></p>
+        </div>
+      </div>
+
+      <div class="card fleet-card">
+        <h3>Allocations <button class="btn small ghost" id="csv" style="float:right">Download CSV</button></h3>
+        <div id="m-list" class="mine"><p class="dim">Load a sale to list its allocations.</p></div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/world/admin.js"></script>
+</body>
+</html>

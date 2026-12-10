@@ -11,3 +11,6 @@ package-lock.json
 
 # misc
 *.todo
+# hardhat
+contracts/artifacts
+contracts/cache

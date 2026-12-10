@@ -1,0 +1,1 @@
+{"name":"blockwarden-contracts","private":true,"scripts":{"test":"hardhat test","build":"hardhat compile && node export.js"},"devDependencies":{"@nomicfoundation/hardhat-chai-matchers":"^2.1.2"}}
