@@ -1,6 +1,7 @@
 {
   "cleanUrls": true,
   "redirects": [
-    { "source": "/:path*", "has": [{ "type": "host", "value": "www.blockwardenhq.xyz" }], "destination": "https://blockwardenhq.xyz/:path*", "permanent": true }
+    { "source": "/", "has": [{ "type": "host", "value": "www.blockwardenhq.xyz" }], "destination": "https://blockwardenhq.xyz/", "permanent": true },
+    { "source": "/:path+", "has": [{ "type": "host", "value": "www.blockwardenhq.xyz" }], "destination": "https://blockwardenhq.xyz/:path+", "permanent": true }
   ]
 }
