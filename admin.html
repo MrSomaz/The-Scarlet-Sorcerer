@@ -12,7 +12,7 @@
 </head>
 <body>
   <header class="bar">
-    <a class="brand" href="/"><span class="coin">&#8383;</span> BLOCKWARDEN</a>
+    <a class="brand" href="/"><img class="mark" src="/assets/images/logo/favicon-32x32.png" alt="" width="28" height="28" /> BLOCKWARDEN</a>
     <nav><a href="/">World</a></nav>
     <button class="btn small" id="connect">Connect wallet</button>
   </header>
@@ -34,7 +34,7 @@
             <label>Max units per wallet<input id="d-wallet" type="number" value="20" min="1" step="1" /></label>
             <label>Opens<input id="d-start" type="datetime-local" /></label>
             <label>Closes<input id="d-end" type="datetime-local" /></label>
-            <label>Bitcoin address prefix <span class="dim">(tb1p testnet · bc1p mainnet)</span><input id="d-prefix" value="tb1p" /></label>
+            <label>Bitcoin address prefix <span class="dim">(follows the network: tb1p on testnets, bc1p on mainnet)</span><input id="d-prefix" value="tb1p" /></label>
           </div>
           <button class="btn wide" id="deploy">Deploy contract</button>
           <p class="fine" id="d-out"></p>

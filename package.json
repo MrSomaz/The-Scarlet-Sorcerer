@@ -1,7 +1,7 @@
 {
   "name": "blockwarden",
   "version": "1.0.0",
-  "description": "BLOCKWARDEN — the wizard that mines Bitcoin for Solana coins. Playable world + live Bitcoin data.",
+  "description": "BLOCKWARDEN — a Bitcoin Rune sold at one fixed ETH price, settled on Ethereum. Walkable world + playable game.",
   "main": "index.html",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"

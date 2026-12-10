@@ -16,33 +16,36 @@
     <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/logo/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="./assets/images/logo/favicon-16x16.png" />
     <link rel="manifest" href="./assets/images/logo/site.webmanifest" />
-    <link rel="mask-icon" href="./assets/images/logo/safari-pinned-tab.svg" color="#b91d47" />
     <link rel="shortcut icon" href="./assets/images/logo/favicon.ico" />
-    <meta name="msapplication-TileColor" content="#b91d47" />
+    <meta name="msapplication-TileColor" content="#0c0a14" />
     <meta name="msapplication-config" content="./assets/images/logo/browserconfig.xml" />
-    <meta name="theme-color" content="#b91d47" />
+    <meta name="theme-color" content="#0c0a14" />
     <!-- Meta -->
     <meta name="title" content="BLOCKWARDEN" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="BLOCKWARDEN" />
     <meta name="application-name" content="BLOCKWARDEN" />
-    <meta name="description" content="BLOCKWARDEN guards the trenches. Fight, survive and stack hashes while the real Bitcoin chain ticks above you." />
+    <meta name="description" content="BLOCKWARDEN guards the trenches. Fight and survive while the real Bitcoin chain ticks above you." />
     <!-- OpenGraph -->
     <meta property="og:site_name" content="BLOCKWARDEN" />
     <meta property="og:title" content="BLOCKWARDEN" />
-    <meta property="og:description" content="BLOCKWARDEN guards the trenches. Fight, survive and stack hashes while the real Bitcoin chain ticks above you." />
+    <meta property="og:description" content="BLOCKWARDEN guards the trenches. Fight and survive while the real Bitcoin chain ticks above you." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="./assets/images/logo/192x192.png" />
-    <meta property="og:image:width" content="192" />
-    <meta property="og:image:height" content="192" />
-    <meta itemprop="image" content="./assets/images/logo/180x180.png" />
+    <meta property="og:image" content="https://blockwardenhq.xyz/assets/images/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="675" />
+    <meta itemprop="image" content="https://blockwardenhq.xyz/assets/images/og.png" />
     <!-- Script -->
     <script type="module" src="./src/app.js"></script>
   </head>
 
   <body>
     <a href="/" style="position:fixed;top:10px;left:12px;z-index:9;color:#f7931a;font:14px Vanderick,monospace;text-decoration:none;background:#0009;padding:6px 10px;border:1px solid #f7931a55">&larr; World</a>
+    <div id="touch-note" hidden style="position:fixed;inset:0;z-index:8;display:grid;place-items:center;background:#0c0a14ee;color:#efe6d8;font:18px Vanderick,monospace;text-align:center;padding:24px">
+      <div><p style="color:#f7931a;font-size:26px;margin-bottom:12px">The trenches need a keyboard</p><p>Play on a computer: WASD / arrows to move, click to cast.</p><p style="margin-top:18px"><a href="/" style="color:#f7931a">&larr; Back to the world</a></p></div>
+    </div>
+    <script>if (matchMedia('(pointer: coarse)').matches && !matchMedia('(pointer: fine)').matches) document.getElementById('touch-note').hidden = false;</script>
     <main>
       <canvas id="game"></canvas>
     </main>

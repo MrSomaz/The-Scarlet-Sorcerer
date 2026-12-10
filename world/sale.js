@@ -1,4 +1,4 @@
-import { ethers, C, $, esc, short, eth, fmt, saleAt, readSale, until, connectWallet, errText, txLink, addrLink, btcTxLink } from '/world/chain.js';
+import { ethers, C, $, esc, short, eth, fmt, saleAt, readSale, until, connectWallet, ensureChain, isTaproot, errText, txLink, addrLink, btcTxLink } from '/world/chain.js';
 
 let sale = null;      // read-only contract
 let info = null;      // last readSale()
@@ -84,7 +84,7 @@ async function connect() {
 
 function checkBtc(a) {
   if (!a.startsWith(info.btcPrefix)) return `Use a Taproot address starting with ${info.btcPrefix}.`;
-  if (a.length < 42 || a.length > 90 || !/^[0-9a-z]+$/.test(a)) return 'That Bitcoin address doesn\'t look right (lowercase letters and digits only).';
+  if (!isTaproot(a, info.btcPrefix)) return "That isn't a valid Taproot address. Copy it again from your Bitcoin wallet.";
   return '';
 }
 
@@ -98,6 +98,7 @@ async function buy() {
   const btn = $('buy-btn');
   btn.disabled = true;
   try {
+    await ensureChain();
     const c = await saleAt(C.SALE_ADDRESS, wallet.signer);
     note.textContent = 'Confirm in your wallet…';
     const tx = await c.buy(units, btc, { value: info.priceWei * BigInt(units) });
@@ -115,12 +116,12 @@ async function renderMine() {
   try {
     const ids = await sale.allocationsOf(wallet.address);
     if (!ids.length) { el.innerHTML = '<p class="dim">No allocations yet for this wallet.</p>'; return; }
-    const rows = await Promise.all(ids.map(async (id) => ({ id, a: await sale.allocation(id) })));
-    el.innerHTML = rows.map(({ id, a }) => {
+    const rows = await Promise.all(ids.map(async (id) => ({ id, a: await sale.allocation(id), refundable: await sale.canRefund(id) })));
+    el.innerHTML = rows.map(({ id, a, refundable }) => {
       const settled = a.settleTxid !== ZERO;
       const st = a.refunded ? 'Refunded' : settled ? `Delivered · ${btcTxLink(a.settleTxid.slice(2))}` : info?.cancelled ? 'Cancelled' : 'Waiting for delivery';
-      const act = info?.cancelled && !a.refunded ? `<button class="btn small" data-refund="${id}">Claim refund</button>`
-        : !settled && !a.refunded ? `<button class="btn small ghost" data-edit="${id}">Change address</button>` : '';
+      const act = refundable ? `<button class="btn small" data-refund="${id}">Claim refund</button>`
+        : info?.isOpen && !a.refunded ? `<button class="btn small ghost" data-edit="${id}">Change address</button>` : '';
       return `<div class="alloc"><span>#${id}</span><span>${fmt(a.units)} units · ${fmt(a.units * (info?.runesPerUnit || 0n))} Runes</span><code title="${esc(a.btcAddress)}">${esc(short(a.btcAddress))}</code><span>${st}</span>${act}</div>`;
     }).join('');
   } catch (e) { el.innerHTML = `<p class="dim">${esc(errText(e))}</p>`; }
@@ -131,6 +132,7 @@ async function onMineClick(e) {
   if (r === undefined && ed === undefined) return;
   const note = $('buy-note');
   try {
+    await ensureChain();
     const c = await saleAt(C.SALE_ADDRESS, wallet.signer);
     let tx;
     if (r !== undefined) {

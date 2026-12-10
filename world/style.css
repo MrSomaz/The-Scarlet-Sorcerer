@@ -144,3 +144,4 @@ footer { text-align: center; padding: 60px 20px 120px; color: var(--dim); font-s
 .alloc code { color: var(--orange); }
 .alloc .btn { justify-self: end; }
 @media (max-width: 820px) { .alloc { grid-template-columns: 40px 1fr; } }
+.brand .mark { width: 28px; height: 28px; image-rendering: pixelated; }
